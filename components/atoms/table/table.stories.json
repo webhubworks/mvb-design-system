@@ -66,6 +66,33 @@
           }
         ]
       }
+    },
+    {
+      "name": "Row headers without header row",
+      "args": {
+        "columns": [
+          {
+            "label": "",
+            "key": "name",
+            "rowHeader": true
+          },
+          {
+            "label": "",
+            "key": "example",
+            "useReplaceRules": false
+          }
+        ],
+        "rows": [
+          {
+            "name": "ONIX 3.0 Short",
+            "example": "<p><code>&lt;b209&gt;New York&lt;/b209&gt;</code></p>"
+          },
+          {
+            "name": "ONIX 3.0 Reference",
+            "example": "<p><code>&lt;CityOfPublication&gt;New York&lt;/CityOfPublication&gt;</code></p>"
+          }
+        ]
+      }
     }
   ]
 }

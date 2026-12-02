@@ -11,6 +11,8 @@
 <div data-component="atoms.table">
     <div class="rich-text overflow-x-auto">
         <table class="overflow-scroll w-full">
+            {# A table without any column label gets no header row, instead of an empty one. #}
+            {% if columns|filter(column => (column.label ?? '')|trim != '')|length %}
             <thead>
             <tr>
                 {% for column in columns %}
@@ -18,13 +20,16 @@
                 {% endfor %}
             </tr>
             </thead>
+            {% endif %}
             <tbody>
             {% for row in rows %}
                 <tr>
                     {% for cell in row %}
                         {# A column can override the table-wide setting, e.g. for cells that are already rendered HTML. #}
                         {% set applyReplaceRules = columns[loop.index0].useReplaceRules ?? useReplaceRules %}
-                        <td>{{ cell|replace(applyReplaceRules ? replaceRules : null)|raw }} </td>
+                        {# A column flagged as rowHeader labels its row, so its cells are header cells. #}
+                        {% set cellTag = (columns[loop.index0].rowHeader ?? false) ? 'th' : 'td' %}
+                        <{{ cellTag }}{{ cellTag == 'th' ? ' scope="row"' : '' }}>{{ cell|replace(applyReplaceRules ? replaceRules : null)|raw }} </{{ cellTag }}>
                     {% endfor %}
                 </tr>
             {% endfor %}
