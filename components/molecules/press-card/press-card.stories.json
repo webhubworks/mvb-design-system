@@ -14,5 +14,10 @@
   },
   "stories": [{
     "name": "Default"
+  }, {
+    "name": "With badge",
+    "args": {
+      "badges": [{"text": "Archiv"}]
+    }
   }]
 }

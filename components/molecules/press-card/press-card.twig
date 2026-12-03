@@ -1,4 +1,5 @@
 {% set logoImgSrc = logoImgSrc|default(null) %}
+{% set badges = badges|default([]) %}
 {% set accentColor = accentColor|default(null) %}
 {% set _accentColorClasses = accentColor ? 'border-b-3 border-('~accentColor~')' : '' %}
 
@@ -12,7 +13,12 @@
         {% if logoImgSrc %}
             <img src="{{ logoImgSrc }}" alt="" aria-hidden="true" class="mb-3 mt-1 h-4">
         {% endif %}
-        {{ render('atoms.date', {date: dates|first}) }}
+        <div class="ml-auto flex flex-wrap items-center justify-end gap-x-3 gap-y-1">
+            {% for badge in badges %}
+                <span class="inline-flex items-center bg-cobblestone-800 px-2 py-1 text-xs font-semibold uppercase whitespace-nowrap text-white">{{ badge.text }}</span>
+            {% endfor %}
+            {{ render('atoms.date', {date: dates|first}) }}
+        </div>
         </div>
         <a href="{{ href }}" class="font-bold text-[1.25rem]/[1.1] block before:content-[''] before:absolute before:inset-0 break-word group-hover:text-primary">{{ title }}</a>
         <p class="text-base">{{ content }}</p>
